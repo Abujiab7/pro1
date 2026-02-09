@@ -1,0 +1,131 @@
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1e1b4b 0%, #020617 100%);
+}
+
+.auth-card {
+    width: 420px;
+    padding: 40px;
+    text-align: center;
+}
+
+.ai-key-icon {
+    font-size: 3rem;
+    color: var(--primary-ai);
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px var(--primary-ai));
+}
+
+.role-switcher {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.role-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.role-btn.active {
+    background: var(--primary-ai);
+    color: white;
+    border-radius: 8px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-ai);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 15px 14px 45px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.warning-text {
+    color: #fca5a5;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.auth-logo-container {
+    position: relative;
+    margin-bottom: -20px;
+    z-index: 101;
+}
+
+.main-auth-logo {
+    height: 120px;
+    filter: drop-shadow(0 0 20px var(--primary-ai));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.auth-type-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    color: var(--primary-ai);
+    border-bottom: 2px solid var(--primary-ai);
+}
+
+.warning-text {
+    font-size: 0.75rem;
+    color: var(--primary-ai);
+    margin: 10px 0;
+    opacity: 0.8;
+}
