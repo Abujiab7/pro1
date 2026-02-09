@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard | PreEnd B2B</title>
+    <link rel="stylesheet" href="comstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="company-body">
+
+    <div class="dashboard-container">
+        <aside class="sidebar company-sidebar">
+            <div class="logo" onclick="window.location.href='#home'">
+                <img src="logo-removebg-preview.png" alt="PreEnd Key Logo" class="logo-img">
+                <h1 class="logo-text"><span class="dot"></span></h1>
+            </div>
+            <ul class="side-nav">
+                <li class="active" onclick="switchTab(this, 'jobs')"><a href="#"><i class="fas fa-briefcase"></i> Manage Jobs</a></li>
+                <li onclick="switchTab(this, 'talents')"><a href="#"><i class="fas fa-users"></i> Talent Pool</a></li>
+                <li onclick="switchTab(this, 'insights')"><a href="#"><i class="fas fa-chart-pie"></i> Market Insights</a></li>
+            </ul>
+            <div class="logout-area">
+                <a href="index.html"><i class="fas fa-sign-out-alt"></i> Back to Home</a>
+            </div>
+            <div class="theme-switch-wrapper" style="padding: 20px; text-align: center;">
+                <button id="theme-toggle" class="btn-theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="dash-header">
+                <div class="user-welcome">
+                    <h1 id="company-name">TechNova Solutions</h1>
+                    <p>Managing your recruitment pipeline with AI.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openJobModal()">
+                    <i class="fas fa-plus"></i> Post New Job
+                </button>
+            </header>
+
+            <div id="jobs-section" class="tab-content animate__animated animate__fadeIn">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-file-signature"></i></div>
+                        <div class="stat-info">
+                            <h3>Active Jobs</h3>
+                            <p class="number" id="active-jobs-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-user-graduate"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Applicants</h3>
+                            <p class="number" id="total-applicants">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Current Job Openings</h3>
+                    <div id="jobs-list" class="jobs-manager" style="margin-top: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="talents-section" class="tab-content" style="display:none;">
+                <div class="panel scan-container" id="talent-panel">
+                    <div class="laser-line" id="laser"></div>
+                    
+                    <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3><i class="fas fa-user-tie"></i> AI-Scored Applicants</h3>
+                        <button class="btn-sm" onclick="startAIScan()" style="background: #4f46e5; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-sync-alt"></i> Re-Scan with AI
+                        </button>
+                    </div>
+                    
+                    <p class="panel-desc">Top students matched to your criteria.</p>
+                    <div id="applicants-list" class="applicants-list">
+                    </div>
+                </div>
+            </div>
+
+            <div id="insights-section" class="tab-content animate__animated animate__fadeIn" style="display:none;">
+                <div class="content-grid" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px;">
+                    <div class="panel">
+                        <h3><i class="fas fa-chart-line"></i> Market Skill Demand</h3>
+                        <p class="panel-desc">AI analysis of current job market trends.</p>
+                        <div class="stat-box" style="margin-top:20px;">
+                            <p>Total Talent Availability: <strong style="color:#4f46e5">High</strong></p>
+                            <p>Average Salary Range: <strong>$800 - $1200</strong></p>
+                            <p>Trending Skill: <span class="badge">React Query</span></p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h3><i class="fas fa-pie-chart"></i> Skills Distribution</h3>
+                        <div style="height: 250px;">
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<div id="jobModal" class="modal">
+        <div class="modal-content animate__animated animate__zoomIn">
+            <h3>Post a New Position</h3>
+            <input type="text" id="jobTitle" placeholder="Job Title">
+            <input type="text" id="jobDept" placeholder="Department">
+            <input type="number" id="jobSalary" placeholder="Salary (JOD)">
+            
+            <div class="modal-btns">
+                <button class="btn-post" onclick="addNewJob()">Post Job</button>
+                <button class="btn-cancel" onclick="closeJobModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-brain-container">
+        <div class="ai-header">
+            <i class="fas fa-microchip pulse"></i>
+            <span>PreEnd AI Engine v2.0</span>
+            <div class="status-dot"></div>
+        </div>
+        
+        <div class="ai-terminal" id="ai-terminal">
+            <p class="line">> Initializing neural networks...</p>
+            <p class="line">> Loading local company data sets...</p>
+        </div>
+
+        <div class="ai-stats-grid">
+            <div class="ai-stat">
+                <small>Match Rate</small>
+                <div class="progress-circle" id="ai-match-rate">0%</div>
+            </div>
+            <div class="ai-stat">
+                <small>Key Skills Found</small>
+                <div id="ai-skills-tags">---</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="customToast" class="toast-notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastText">Notification</span>
+    </div>
+
+    <script src="comjs.js"></script>
+</body>
+</html>

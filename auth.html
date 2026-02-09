@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreEnd | Auth Portal</title>
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-wrapper fade-in">
+        <div class="auth-logo-container">
+            <img src="logo-removebg-preview.png" alt="PreEnd Key" class="main-auth-logo">
+            <div class="logo-glow"></div>
+        </div>
+
+        <div class="glass-panel auth-card">
+            <div class="auth-type-tabs">
+                <button id="tab-login" class="tab-btn active" onclick="toggleAuthMode('login')">Sign In</button>
+                <button id="tab-signup" class="tab-btn" onclick="toggleAuthMode('signup')">Sign Up</button>
+            </div>
+
+            <div class="role-switcher">
+                <button id="btn-student" class="role-btn active" onclick="setRole('student')">Student</button>
+                <button id="btn-company" class="role-btn" onclick="setRole('company')">Company</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuth(event)">
+                <div id="signup-fields" style="display: none;">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullname" placeholder="Full Name">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email (.edu.jo for students)" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+
+                <p id="email-warning" class="warning-text">
+                    <i class="fas fa-university"></i> Access restricted to .edu.jo emails for students.
+                </p>
+
+                <button type="submit" id="main-auth-btn" class="btn-ai w-100">Initialize Access</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
